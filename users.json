@@ -1,0 +1,26 @@
+[
+  {
+    "stuId": "001",
+    "name": "sok dara",
+    "email": "sokdara@gmail.com",
+    "password": "$2b$10$ir2AeDc.QAn6M0zusK5jdeiNmsnyV4RiyEkaeczEYzTvZplrHgpQG",
+    "status": "active",
+    "gpa": "3.85"
+  },
+  {
+    "stuId": "002",
+    "name": "John Nimal",
+    "email": "johnnimal@gmail.com",
+    "password": "$2b$10$penRa56LBdNGbsLnSertZucmqEQdQeUL6U9hbAx3kRq8t/Lx9kfZq",
+    "status": "active",
+    "gpa": "3.85"
+  },
+  {
+    "stuId": "003",
+    "name": "sok pisey",
+    "email": "sokpisey@gmail.com",
+    "password": "$2b$10$MtxQQ2jrk/Ivbi9BffiboevFPogpyR.0DJTQm0ZDfiSxeIhOC.ARG",
+    "status": "active",
+    "gpa": "3.85"
+  }
+]

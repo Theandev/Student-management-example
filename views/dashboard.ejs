@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Student List</title>
+    <link rel="stylesheet" href="https://cloudflare.com" />
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --sidebar-width: 260px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            margin: 0;
+            display: flex;
+            color: var(--text-dark);
+        }
+
+        aside {
+            width: var(--sidebar-width);
+            background: #fff;
+            height: 100vh;
+            border-right: 1px solid #e2e8f0;
+            padding: 2rem 1.5rem;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box; 
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #4338ca;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul { list-style: none; padding: 0; margin: 0; }
+        nav li { margin-bottom: 0.5rem; }
+        nav a {
+            text-decoration: none;
+            color: #64748b;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        nav a:hover, nav a.active {
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        main {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            padding: 2rem 3rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .date-chip {
+            background: #fff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .card h3 {
+            margin: 0 0 12px 0;
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+        .card .value {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .table-container {
+            margin-top: 3rem;
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #f8fafc;
+            padding: 12px 20px;
+            text-align: left;
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .logout-btn { 
+            margin-top: auto; 
+            color: #ef4444 !important; 
+            text-decoration: none; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .logout-btn:hover {
+            background: #fef2f2;
+        }
+    </style>
+</head>
+<body>
+    <aside>
+        <div class="logo">
+            <img src="/public/img/50th_logo.png" alt="">
+            <i class="fas fa-graduation-cap">
+            </i> puthean
+        </div>
+        <nav style="flex-grow: 1;">
+            <ul>
+                <li><a href="#" class="active"><i class="fas fa-th-large"></i> Overview</a></li>
+                <li><a href="#"><i class="fas fa-book"></i> My Courses</a></li>
+                <li><a href="#"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </nav>
+        <a href="/logout" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </aside>
+    <main>
+        <header>
+            <div>
+                <h1 style="margin: 0;">Welcome - <%= user.name %>!</h1>
+                <p style="color: #64748b; margin-top: 5px;">Build your future with academic puthean.</p>
+            </div>
+            <div class="date-chip">
+                <i class="far fa-calendar-alt"></i> <%= dayDate %>
+            </div>
+        </header>
+        <section class="stats-grid">
+            <div class="card">
+                <h3>Student ID</h3>
+                <div class="value" style="color: var(--primary)"><%= user.stuId %></div>
+            </div>
+            <div class="card">
+                <h3>Status</h3>
+                <% 
+                    const isActive = user.status === 'active'; 
+                    const bg = isActive ? '#dcfce7' : '#fee2e2'; 
+                    const color = isActive ? '#166534' : '#991b1b'; 
+                %>
+                <div class="value">
+                    <span class="status-pill" style="background: <%= bg %>; color: <%= color %>;">
+                        <%= user.status %>
+                    </span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Current GPA</h3>
+                <div class="value"><%= user.gpa %></div>
+            </div>
+        </section>
+        <section class="table-container">
+            <div class="table-header">
+                <h2 style="margin: 0; font-size: 1.2rem;">Recently Logged In Students</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>GPA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (loggedUsers && loggedUsers.length > 0) { %>
+                        <% loggedUsers.forEach(u => { %>
+                            <tr>
+                                <td style="font-weight: 600; color: var(--primary);"><%= u.stuId %></td>
+                                <td><%= u.name %></td>
+                                <td><%= u.email %></td>
+                                <td>
+                                    <span class="status-pill" style="background: <%= u.status === 'active' ? '#dcfce7' : '#fee2e2' %>; color: <%= u.status === 'active' ? '#166534' : '#991b1b' %>;">
+                                        <%= u.status %>
+                                    </span>
+                                </td>
+                                <td><%= u.gpa %></td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #64748b; padding: 2rem;">No data found.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
